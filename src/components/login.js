@@ -1,113 +1,90 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Login() {
-    const [username, setUsername] = useState("");
-    const [password, setPassword] = useState("");
-    const [firstName, setFirstName] = useState("");
-    const [lastName, setLastName] = useState("");
-    const [gender, setGender] = useState("male");
-    const [isLogin, setIsLogin] = useState(true); // Toggle between login/signup
+  const [formData, setFormData] = useState({
+    email: '',
+    password: ''
+  });
+  const navigate = useNavigate();
 
-    const handleLogin = () => {
-        // Add your login logic here
-        console.log("Login attempted with:", { username, password });
-    };
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
 
-    const handleSignUp = () => {
-        // Add your signup logic here
-        console.log("Sign up attempted with:", { firstName, lastName, gender, username, password });
-    };
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Simple validation
+    if (formData.email && formData.password) {
+      alert(`Welcome back! Logging in as ${formData.email}`);
+      navigate('/dashboard');
+    } else {
+      alert('Please fill in all fields');
+    }
+  };
 
-    return (
-        <div>
-            {/* Conditional Rendering based on isLogin state */}
-            {isLogin ? (
-                /* Login Form */
-                <div>
-                    <div>
-                        <h1>LOGIN PAGE</h1>
-                    </div>
-                    <div>
-                        <label>Username: </label> 
-                        <input 
-                            value={username} 
-                            onChange={(e) => setUsername(e.target.value)} 
-                            type="text"
-                            placeholder="User Name" 
-                        />
-                    </div>
-                    <div>
-                        <label>Password: </label> 
-                        <input 
-                            value={password}  
-                            onChange={(e) => setPassword(e.target.value)} 
-                            type="password" 
-                            placeholder="Password" 
-                        />
-                    </div>
-                    <div>
-                        <button onClick={handleLogin}>Login</button>
-                        
-                    </div>
-                    <span>Don't have an account? </span>
-                    <button onClick={() => setIsLogin(false)}>Sign Up</button>
-                </div>
-            ) : (
-                /* Sign Up Form */
-                <div>
-                    <h1>Create an Account</h1>
-                    <div>
-                        <label>First Name: </label> 
-                        <input 
-                            type="text" 
-                            placeholder="Enter your First Name" 
-                            value={firstName}
-                            onChange={(e) => setFirstName(e.target.value)}
-                        />
-                    </div>
-                    <div>
-                        <label>Last Name: </label> 
-                        <input 
-                            type="text" 
-                            placeholder="Enter your Last Name" 
-                            value={lastName}
-                            onChange={(e) => setLastName(e.target.value)}
-                        />
-                    </div>
-                    <div>
-                        <label>Username: </label> 
-                        <input 
-                            type="text" 
-                            placeholder="Enter your Username" 
-                            value={username}
-                            onChange={(e) => setUsername(e.target.value)}
-                        />
-                    </div>
-                    <div>
-                        <label>Password: </label> 
-                        <input 
-                            type="password" 
-                            placeholder="Enter your Password" 
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                        />
-                    </div>
-                    <div>
-                        <label>Gender:</label>
-                        <select value={gender} onChange={(e) => setGender(e.target.value)}>
-                            <option value="male">Male</option>
-                            <option value="female">Female</option>
-                        </select>
-                    </div>
-                    <div>
-                        <button onClick={handleSignUp}>Sign Up</button>
-                    </div>
-                    <span>Already have an account? </span>
-                    <button onClick={() => setIsLogin(true)}>Login</button>
-                </div>
-            )}
+  return (
+    <div className="container fade-in">
+      <div className="form-container">
+        <div className="card">
+          <div style={{ textAlign: 'center', marginBottom: '2rem' }}>
+            <h1 style={{ color: '#667eea', marginBottom: '0.5rem' }}>Welcome Back</h1>
+            <p style={{ color: '#666' }}>Sign in to your student account</p>
+          </div>
+
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label className="form-label">Email Address</label>
+              <input
+                type="email"
+                name="email"
+                className="form-input"
+                placeholder="Enter your email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <div className="form-group">
+              <label className="form-label">Password</label>
+              <input
+                type="password"
+                name="password"
+                className="form-input"
+                placeholder="Enter your password"
+                value={formData.password}
+                onChange={handleChange}
+                required
+              />
+            </div>
+
+            <button type="submit" className="btn btn-primary btn-full">
+              Sign In
+            </button>
+          </form>
+
+          <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+            <p style={{ color: '#666' }}>
+              Don't have an account?{' '}
+              <Link to="/signup" style={{ color: '#667eea', textDecoration: 'none', fontWeight: '600' }}>
+                Sign up here
+              </Link>
+            </p>
+          </div>
+
+          <div style={{ textAlign: 'center', marginTop: '1rem' }}>
+            <Link to="/dashboard" className="btn btn-secondary" style={{ fontSize: '0.9rem' }}>
+              Continue as Guest
+            </Link>
+          </div>
         </div>
-    );
+      </div>
+    </div>
+  );
 }
 
 export default Login;
